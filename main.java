@@ -6,17 +6,20 @@ public class main {
         Scanner scanner = new Scanner(System.in);
         boolean seguirJugando = true;
 
+        //bucle para jugar varias partidas
         while (seguirJugando == true) {
             System.out.println("Ingrese el tamaño del tablero (multiplo de 2 y menor o igual a 10): ");
             int tamaño = scanner.nextInt();
             scanner.nextLine(); // Limpiar el buffer
             controlador.crearTablero(tamaño);
 
+            //bucle principal del juego
             while (controlador.terminarJuego() == false) {
                 System.out.println("Turno de: " + controlador.getTurno());
                 System.out.println("Puntaje Jugador 1: " + controlador.getPuntajeJugador1());
                 System.out.println("Puntaje Jugador 2: " + controlador.getPuntajeJugador2());
 
+                //mostrar el tablero principal
                 System.out.print("  ");
                 for (int i = 0; i < tamaño; i++) {
                 System.out.print(i + " ");
@@ -44,6 +47,7 @@ public class main {
                 else
                     System.out.println("Carta volteada.");
                 
+                //mostrar el tablero con la primera carta volteada
                 System.out.print("  ");
                 for (int i = 0; i < tamaño; i++) {
                 System.out.print(i + " ");
@@ -67,11 +71,12 @@ public class main {
                 System.out.print("Ingrese columna de la segunda carta: ");
                 int columna2 = scanner.nextInt();
                 scanner.nextLine();
-
                 if (controlador.voltearCarta2(fila2, columna2) == false)
                     System.out.println("Carta ya volteada, intente de nuevo.");
                 else
                     System.out.println("Carta volteada.");
+                
+                //mostrar el tablero con las dos cartas volteadas
                 System.out.print("  ");
                 for (int i = 0; i < tamaño; i++) {
                 System.out.print(i + " ");
@@ -96,6 +101,8 @@ public class main {
                 }
                 
             }
+
+            //fin del juego y declaracion de ganador
             System.out.println("Juego terminado.");
             if (controlador.getPuntajeJugador1() > controlador.getPuntajeJugador2()) {
                 System.out.println("Gana Jugador 1 con " + controlador.getPuntajeJugador1() + " puntos");
@@ -104,6 +111,8 @@ public class main {
             } else {
                 System.out.println("Empate.");
             }
+
+            //preguntar si se desea jugar otra partida para reiniciar el juego
             System.out.println("¿Desea jugar otra partida? (s/n)");
             String respuesta = scanner.nextLine();
             if (respuesta.equalsIgnoreCase("s")) {

@@ -8,10 +8,13 @@ public class controlador {
     public tablero tablero;
     private int fila1, columna1, fila2, columna2;
 
+    //se crea el tablero y se ponen los simbolos aleatoriamente
     public void crearTablero(int tamaño) {
         tablero = new tablero(tamaño);
         tablero.ponerSimbolos(tamaño);
     }
+
+    //metodos para voltear cartas y guardar su posiciones
     public boolean voltearCarta1(int fila, int columna) {
         if (tablero.getVolteada(fila, columna) == false) {
             tablero.setVolteada(fila, columna, true);
@@ -21,7 +24,6 @@ public class controlador {
         }
         return false;
     }
-
     public boolean voltearCarta2(int fila, int columna) {
         if (tablero.getVolteada(fila, columna) == false) {
             tablero.setVolteada(fila, columna, true);
@@ -32,6 +34,7 @@ public class controlador {
         return false;
     }
     
+    //metodo para verificar si las cartas son iguales y actualizar puntajes y turnos
     public boolean verificarPareja() {
         if (tablero.getCarta(fila1, columna1).getSimbolo().equals(tablero.getCarta(fila2, columna2).getSimbolo())) {
             if (turno.equals(Jugador1)) {
@@ -55,6 +58,7 @@ public class controlador {
         }
     }
 
+    //getters
     public String getTurno() {
         return turno;
     }
@@ -64,6 +68,8 @@ public class controlador {
     public int getPuntajeJugador2() {
         return puntajeJugador2;
     }
+
+    //metodo para verificar si el juego ha terminado
     public boolean terminarJuego() {
         return ((puntajeJugador1 + puntajeJugador2)*2 == tablero.getTamaño()*tablero.getTamaño());
     }

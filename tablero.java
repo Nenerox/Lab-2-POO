@@ -5,9 +5,12 @@ public class tablero {
     RandomGenerator random = RandomGenerator.getDefault();
     private carta[][] carta;
     private int tamaño;
+    
+    //simbolos posibles y simbolos ya usados
     private String[] simbolos = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"};
     private ArrayList<String> simbolosUsados = new ArrayList<>();
 
+    //constructor y validacion del tamaño del tablero
     public tablero(int n) {
         if (n % 2 != 0 || n > 6) {
             throw new IllegalArgumentException("El tamaño del tablero debe ser un multiplo de 2 y menor de 6");
@@ -22,14 +25,8 @@ public class tablero {
             }
         }
     }
-
-    public int getTamaño() {
-        return tamaño;
-    }
-    public carta getCarta(int fila, int columna) {
-        return carta[fila][columna];
-    }
-
+    
+    //metodo para poner los simbolos aleatoriamente en el tablero
     public void ponerSimbolos(int tamaño) {
         int cartasConSimbolo = 0;
         int totalCartas = (tamaño * tamaño);
@@ -48,8 +45,15 @@ public class tablero {
         }
     }
 
+//getters y setters
     public boolean getVolteada(int fila, int columna) {
         return carta[fila][columna].getVolteada();
+    }
+    public int getTamaño() {
+        return tamaño;
+    }
+    public carta getCarta(int fila, int columna) {
+        return carta[fila][columna];
     }
 
     public void setVolteada(int fila, int columna, boolean volteada) {
